@@ -1,27 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, IBM_Plex_Mono, Jost } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-bodoni", display: "swap" });
-const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost", display: "swap" });
-const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
+const serif = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-serif", display: "swap" });
+const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Srish Kulkarni — Atelier", template: "%s · Srish Kulkarni" },
+  title: { default: "Srish Kulkarni — Portfolio", template: "%s · Srish Kulkarni" },
   description: "Nine software products, each built around one person's real problem. Eight are live.",
   openGraph: {
-    title: "Srish Kulkarni — Software, made to measure",
-    description: "Nine software products, each built around one person's real problem. Eight are live.",
+    title: "Srish Kulkarni — Software built around one person's real problem",
+    description: "Nine software products for a fund partner, a design studio, a founder and a hiring manager. Eight are live.",
     type: "website",
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f1eadd" };
+export const viewport: Viewport = { themeColor: "#faf8f3" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${jost.variable} ${plex.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <body>
+        <div className="progress" aria-hidden="true" />
+        {children}
+      </body>
     </html>
   );
 }

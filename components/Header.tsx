@@ -1,25 +1,19 @@
 import Link from "next/link";
-import { liveCount, restingCount } from "@/lib/projects";
 
 export function Header() {
   return (
     <header className="site-header">
       <nav aria-label="Main" className="wrap site-nav">
-        <div className="nav-side">
-          <Link className="navlink" href="/#collection">Collection</Link>
-          <Link className="navlink" href="/#method">Method</Link>
-        </div>
-        <Link href="/" className="wordmark" aria-label="Srish Kulkarni, home">
-          <span className="didone name">SRISH KULKARNI</span>
-          <span className="caps sub">Atelier · Software</span>
+        <Link href="/" className="brand" aria-label="Srish Kulkarni, home">
+          <span className="serif name">Srish Kulkarni</span>
+          <span className="mono sub">Portfolio · 2026</span>
         </Link>
-        <div className="nav-side right">
-          <Link className="navlink" href="/#on-request">On request</Link>
-          <Link className="navlink" href="/#contact">Contact</Link>
-          <span className="mono status">
-            <span className="dot live" />
-            {liveCount} live · {restingCount} resting
-          </span>
+        <div className="nav-links">
+          <Link href="/#work">Work</Link>
+          <Link href="/#method">Method</Link>
+          <Link href="/#on-request">On request</Link>
+          <Link href="/#contact" className="contact-sm">Contact</Link>
+          <Link href="/#contact" className="btn btn-dark">Write to me</Link>
         </div>
       </nav>
     </header>

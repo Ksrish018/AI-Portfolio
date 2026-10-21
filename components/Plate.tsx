@@ -1,31 +1,65 @@
+import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import { pieceNo, projects } from "@/lib/projects";
+import { pieceNo } from "@/lib/projects";
 import { Engraving } from "./Engraving";
+import { RequestButton } from "./RequestButton";
 
-export function StatusTag({ live }: { live: boolean }) {
+export function StatusPill({ live }: { live: boolean }) {
   return (
-    <span className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11, color: live ? "var(--vert)" : "var(--or)" }}>
-      <span className={`dot ${live ? "live" : "resting"}`} />
+    <span className={`pill ${live ? "live" : "rest"}`}>
+      <span className="dot" />
       {live ? "LIVE" : "RESTING"}
     </span>
   );
 }
 
-/** The engraved plate that sits beside each piece. */
-export function Plate({ p }: { p: Project }) {
+/** A number that counts up as it scrolls into view. Plain integers only; anything else is shown as is. */
+export function CountUp({ value, className = "" }: { value: string; className?: string }) {
+  if (!/^\d+$/.test(value)) return <span className={className}>{value}</span>;
   return (
-    <div className="plate">
-      <span className="crop tl" /><span className="crop tr" /><span className="crop bl" /><span className="crop br" />
-      <div className="plate-top">
-        <span className="mono muted">N° {pieceNo(p.slug)} / {String(projects.length).padStart(2, "0")}</span>
-        <StatusTag live={p.live} />
+    <span className={className}>
+      <span className="count" aria-hidden="true" style={{ ["--to" as string]: Number(value) }} />
+      <span className="sr-only">{value}</span>
+    </span>
+  );
+}
+
+/** One project in the stacked collection. */
+export function ProjectCard({ p, index }: { p: Project; index: number }) {
+  return (
+    <article id={`piece-${p.slug}`} className="card" style={{ ["--i" as string]: index }}>
+      <p className="serif folio">{pieceNo(p.slug)}</p>
+      <div>
+        <div className="meta">
+          <p className="label">{p.label}</p>
+          <StatusPill live={p.live} />
+        </div>
+        <h3 className="serif">{p.name}</h3>
+        <p className="serif kicker">{p.kicker}</p>
+        <p className="what">{p.what}</p>
+        <div className="outcome">
+          <p className="label accent">Built to achieve</p>
+          <p>{p.outcome}</p>
+        </div>
+        <div className="actions">
+          {p.live ? (
+            <a className="btn btn-dark" href={p.url} target="_blank" rel="noopener noreferrer">
+              {p.cta === "Visit" ? `Visit ${p.name}` : p.cta} ↗<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <RequestButton slug={p.slug} />
+          )}
+          <Link className="btn btn-outline" href={`/work/${p.slug}`}>Read the case study</Link>
+        </div>
+        {p.note && <p className="note">{p.note}</p>}
       </div>
-      <Engraving motif={p.motif} turns={p.turns} />
-      <p className="didone motto">{p.motto}</p>
-      <div className="plate-meta">
-        <div><p className="caps k">Made for</p><p className="v">{p.context}</p></div>
-        <div><p className="caps k">Made with</p><p className="v">{p.stack}</p></div>
+      <div className="card-side">
+        <Engraving motif={p.motif} />
+        <div className="facts2">
+          <div><p className="label">Made for</p><p className="v">{p.context}</p></div>
+          <div><p className="label">Made with</p><p className="v">{p.stack}</p></div>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

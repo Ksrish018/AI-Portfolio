@@ -63,15 +63,15 @@ export function RequestButton({ slug, showCount = true }: { slug: string; showCo
 
   return (
     <span style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: "10px 16px" }}>
-      <button type="button" className={`btn ${done ? "btn-fait" : "btn-noir"}`} onClick={request} disabled={busy} aria-live="polite">
-        {done ? "Requested · thank you" : busy ? "Sending…" : "Request it"}
+      <button type="button" className={`btn ${done ? "btn-done" : "btn-navy"}`} onClick={request} disabled={busy} aria-live="polite">
+        {done ? "Requested · Thank You" : busy ? "Sending…" : "Request It Live"}
       </button>
       {showCount && count !== null && (
-        <span className="mono" style={{ fontSize: 11, color: "var(--taupe)" }}>
-          {count === 1 ? "1 REQUEST SO FAR" : `${count} REQUESTS SO FAR`}
+        <span className="mono" style={{ fontSize: 14, color: "var(--muted)" }}>
+          {count === 1 ? "1 request so far." : `${count} requests so far.`}
         </span>
       )}
-      {error && <span role="alert" style={{ fontSize: 14, color: "#8a2b22" }}>{error}</span>}
+      {error && <span role="alert" style={{ fontSize: 15, color: "var(--rest)" }}>{error}</span>}
     </span>
   );
 }

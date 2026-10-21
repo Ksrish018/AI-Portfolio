@@ -1,175 +1,136 @@
-import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Wallpaper } from "@/components/Engraving";
-import { Plate, StatusTag } from "@/components/Plate";
+import { CountUp, ProjectCard, StatusPill } from "@/components/Plate";
 import { RequestButton } from "@/components/RequestButton";
 import { NotifyForm } from "@/components/NotifyForm";
-import { liveCount, pieceNo, projects, restingCount, restingSlugs } from "@/lib/projects";
+import { liveCount, pieceNo, projects, restingSlugs } from "@/lib/projects";
 
-const tickerItems = [
-  "SUTRANET — IDEAS FROM 23 AUTHORS",
-  "FUNDING RADAR — 20 SOURCES READ AT 06:00",
-  "AANGAN — 39 / 39 TEST CALLS ROUTED",
-  "MATCHFLIX — 30 TITLES, ONE MATCH",
-  "HIREUP — 3 SCORING PASSES PER CV",
-  "FOUNDERBOT — 113 TESTS PASSING",
+const rules = [
+  { no: "I", title: "Code Does the Scoring.", text: "Totals, thresholds, and decisions are calculated in code to ensure consistent, reproducible outcomes. AI interprets and generates; software enforces the rules." },
+  { no: "II", title: "Humans Approve Every Message.", text: "Emails remain drafts, posts require approval, and no candidate is rejected without human review." },
+  { no: "III", title: "Every Claim Is Tested.", text: "Validation includes backtesting against historical hiring data, labelled call datasets, cost-per-call analysis, and 276 automated tests across the portfolio." },
+  { no: "IV", title: "Built Around a Real User.", text: "Every project starts with a specific user and a real workflow, from a fund partner’s morning routine to a design studio’s incoming calls and a founder’s working notes." },
 ];
-
-const Arrow = () => (
-  <svg className="arrow" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-    <path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1" />
-  </svg>
-);
 
 export default function Home() {
   const resting = projects.filter((p) => !p.live);
   return (
     <>
       <Header />
-      <main>
-        <section id="top" className="hero">
-          <div className="wrap hero-grid" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
-          <div className="hero-wall" aria-hidden="true">
-            <div className="wall-scroll" style={{ width: "100%", height: "100%" }}>
-              <Wallpaper plotted />
-            </div>
-          </div>
-          <div className="wrap hero-copy">
-            <p className="caps in eyebrow" style={{ marginBottom: 34 }}>Collection · Autumn 2026 · Nine pieces</p>
-            <h1 className="didone in d2">Software,<br /><em>made to measure.</em></h1>
-            <p className="lede in d3">
-              Nine products, each built around one person&apos;s real problem: a fund partner, a design studio, a founder, a hiring manager. {liveCount === 9 ? "All are" : `${liveCount} are`} live today.
+      <main className="page">
+        <section id="intro" className="wrap hero">
+          <div>
+            <p className="label accent reveal">Portfolio · {projects.length} products · {liveCount} live</p>
+            <h1 className="serif reveal" style={{ marginTop: 18 }}>Software built around real problems</h1>
+            <p className="lede reveal">
+              Nine AI-powered products built for fund partners, design studios, founders, and hiring managers. Each combines code-driven evaluation, AI-generated content, and human approval to ensure reliable, high-quality outputs.
             </p>
-            <div className="in d3 actions center" style={{ marginTop: 48 }}>
-              <a className="btn btn-noir" href="#collection">View the collection</a>
-              <a className="btn btn-ligne" href="#contact">Write to me</a>
+            <div className="actions reveal">
+              <a className="btn btn-navy" href="#work">See the work</a>
+              <a className="btn btn-outline" href="#contact">Write to me</a>
             </div>
           </div>
-          <div className="wrap mono hero-meta" aria-hidden="true">
-            <span>STATUS — {liveCount} LIVE / {restingCount} RESTING</span>
-            <span>LAST CHECKED — 18.10.2026</span>
-            <span>BUILT WITH — GEMINI · VERCEL · SUPABASE · NEON</span>
-          </div>
+          <nav className="index-panel reveal" aria-label="The collection">
+            <div className="top">
+              <p className="label">The collection</p>
+              <span className="pill live"><span className="dot" />{liveCount} LIVE</span>
+            </div>
+            <ol>
+              {projects.map((p) => (
+                <li key={p.slug}>
+                  <a href={`#piece-${p.slug}`}>
+                    <span className="no">{pieceNo(p.slug)}</span>
+                    <span>{p.name}</span>
+                    <StatusPill live={p.live} />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </section>
 
-        <div className="ticker" aria-label="Facts from the live products">
-          <div className="ticker-track mono">
-            {[...tickerItems, ...tickerItems].map((t, i) => (
-              <span key={i} style={{ display: "contents" }}>
-                <span aria-hidden={i >= tickerItems.length}>{t}</span>
-                <span className="sep" aria-hidden="true">◆</span>
-              </span>
-            ))}
+        <div className="wrap with-rail">
+          <nav className="rail" aria-label="Chapters">
+            <p className="label accent" style={{ marginBottom: 12 }}>Chapters</p>
+            <a className="r-numbers" href="#numbers"><span className="bar" />In numbers</a>
+            <a className="r-work" href="#work"><span className="bar" />The collection</a>
+            <a className="r-method" href="#method"><span className="bar" />Method</a>
+            <a className="r-request" href="#on-request"><span className="bar" />On request</a>
+          </nav>
+
+          <div style={{ minWidth: 0 }}>
+            <section id="numbers" className="section">
+              <p className="label accent reveal">In numbers</p>
+              <div className="numbers rule-top reveal" style={{ marginTop: 18 }}>
+                <div><p className="serif n"><CountUp value={String(projects.length)} /></p><p className="l">Products built</p></div>
+                <div><p className="serif n"><CountUp value={String(liveCount)} /></p><p className="l">Live today</p></div>
+                <div><p className="serif n"><CountUp value="276" /></p><p className="l">Automated tests</p></div>
+                <div><p className="serif n" style={{ color: "var(--navy)" }}><CountUp value="0" /></p><p className="l">Messages sent without human approval</p></div>
+              </div>
+            </section>
+
+            <section id="work" className="section" style={{ paddingTop: 0 }}>
+              <div className="section-head reveal">
+                <div>
+                  <p className="label accent">The collection</p>
+                  <h2 className="serif h2">Nine Pieces, One Principle: Humans Make the Final Call.</h2>
+                </div>
+              </div>
+              <div className="stack">
+                {projects.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}
+              </div>
+            </section>
+
+            <div id="method" style={{ scrollMarginTop: 16 }}>
+            <section className="pin" aria-label="Method" style={{ ["--pin-h" as string]: "2000px", borderRadius: 20, overflow: "clip" }}>
+              <div className="pin-sticky" style={{ containerType: "inline-size" }}>
+                <div style={{ padding: "0 clamp(20px, 3vw, 40px)" }}>
+                  <p className="label accent">Method</p>
+                  <h2 className="serif h2" style={{ marginBottom: 36 }}>Four Rules, Applied to Every Piece</h2>
+                </div>
+                <div className="track" style={{ paddingInline: "clamp(20px, 3vw, 40px)", ["--shift" as string]: "calc(-100% + 100cqw)" }}>
+                  {rules.map((r) => (
+                    <div key={r.no} className="panel">
+                      <p className="serif rule-no">{r.no}</p>
+                      <h3 className="serif">{r.title}</h3>
+                      <p>{r.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+            </div>
+
+            <section id="on-request" className="section">
+              <div className="split">
+                <div className="reveal">
+                  <p className="label accent">On request</p>
+                  <h2 className="serif h2">Resting Pieces</h2>
+                  <p style={{ margin: "22px 0 0", fontSize: 19, lineHeight: 1.7, color: "var(--body)", maxWidth: 540 }}>
+                    Some projects are temporarily offline due to database availability or hosting limits. Request a project to help prioritise its return. The most requested projects come back first.
+                  </p>
+                </div>
+                <div className="reveal">
+                  {resting.length === 0 ? (
+                    <p className="muted">Every piece is live right now.</p>
+                  ) : (
+                    resting.map((r) => (
+                      <div key={r.slug} className="request-card">
+                        <div>
+                          <p className="label">N° {pieceNo(r.slug)} · Resting</p>
+                          <p className="serif" style={{ margin: "8px 0 0", fontSize: 32, fontWeight: 600, lineHeight: 1.15 }}>{r.name}</p>
+                          <p style={{ margin: "6px 0 0", fontSize: 16, color: "var(--muted)" }}>{r.note}</p>
+                        </div>
+                        <RequestButton slug={r.slug} />
+                      </div>
+                    ))
+                  )}
+                  {resting.length > 0 && <NotifyForm slugs={restingSlugs} />}
+                </div>
+              </div>
+            </section>
           </div>
         </div>
-
-        <section className="wrap section" style={{ textAlign: "center", paddingBottom: 70 }}>
-          <p className="caps reveal eyebrow">The house rule</p>
-          <p className="didone reveal" style={{ margin: "0 auto", fontSize: "clamp(30px, 4vw, 56px)", lineHeight: 1.2, maxWidth: 1040 }}>
-            Code does the scoring. The model writes the words. <em>A person approves what leaves.</em>
-          </p>
-          <div className="reveal stats rule-top">
-            <div className="stat"><p className="didone n">9</p><p className="caps l">Products built</p></div>
-            <div className="stat"><p className="didone n">{liveCount}</p><p className="caps l">Live today</p></div>
-            <div className="stat"><p className="didone n">276</p><p className="caps l">Automated tests</p></div>
-            <div className="stat"><p className="didone n">0</p><p className="caps l">Messages sent unapproved</p></div>
-          </div>
-        </section>
-
-        <section id="collection" className="wrap" style={{ paddingBlock: "80px 30px", scrollMarginTop: 90 }}>
-          <div className="reveal" style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 24, marginBottom: 36 }}>
-            <h2 className="didone h2">The <em>collection</em></h2>
-            <p className="caps muted" style={{ margin: 0, fontSize: 10 }}>Index · nine pieces</p>
-          </div>
-          <ul className="reveal rule-top" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {projects.map((p) => (
-              <li key={p.slug}>
-                <a className="index-row" href={`#piece-${p.slug}`}>
-                  <span className="mono muted" style={{ fontSize: 12 }}>N° {pieceNo(p.slug)}</span>
-                  <span className="didone nm">{p.name}</span>
-                  <span className="hide-sm muted" style={{ fontSize: 15 }}>{p.context}</span>
-                  <span className="hide-sm"><StatusTag live={p.live} /></span>
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="wrap" style={{ paddingBlock: "40px 60px" }}>
-          {projects.map((p) => (
-            <article key={p.slug} id={`piece-${p.slug}`} className="reveal piece">
-              <div className="piece-text">
-                <p className="caps eyebrow" style={{ fontSize: 10, marginBottom: 26 }}>Piece N° {pieceNo(p.slug)} · {p.label}</p>
-                <h3 className="didone">{p.name}</h3>
-                <p className="didone kicker">{p.kicker}</p>
-                <p className="what">{p.what}</p>
-                <div className="outcome">
-                  <p className="caps gold" style={{ margin: "0 0 12px", fontSize: 10 }}>Built to achieve</p>
-                  <p>{p.outcome}</p>
-                </div>
-                <div className="chips">{p.proof.map((c) => <span key={c} className="chip">{c}</span>)}</div>
-                <div className="piece-actions">
-                  {p.live ? (
-                    <>
-                      <a className="btn btn-noir" href={p.url} target="_blank" rel="noopener noreferrer">{p.cta}<span className="sr-only"> {p.name} (opens in a new tab)</span></a>
-                      <Link className="btn btn-ligne" href={`/work/${p.slug}`}>The full story</Link>
-                    </>
-                  ) : (
-                    <>
-                      <RequestButton slug={p.slug} />
-                      <Link className="btn btn-ligne" href={`/work/${p.slug}`}>The full story</Link>
-                    </>
-                  )}
-                </div>
-                {(p.note || p.host) && <p className="note" style={{ marginTop: 18 }}>{p.live ? <span className="mono host">{p.host}</span> : null}{p.live && p.note ? " · " : ""}{p.note}</p>}
-              </div>
-              <div className="piece-plate"><Plate p={p} /></div>
-            </article>
-          ))}
-        </section>
-
-        <section id="method" className="band" style={{ scrollMarginTop: 90 }}>
-          <div className="wrap section">
-            <p className="caps reveal eyebrow">Method</p>
-            <h2 className="didone reveal h2" style={{ maxWidth: 900, fontSize: "clamp(44px, 5.4vw, 84px)" }}>Three rules, <em>applied to every piece.</em></h2>
-            <div className="rules">
-              <div className="reveal rule"><p className="didone num">I</p><h3 className="didone">Code does the scoring.</h3><p>Totals, thresholds and decisions are calculated, so the same input always gives the same answer.</p></div>
-              <div className="reveal rule"><p className="didone num">II</p><h3 className="didone">A person approves every message.</h3><p>Emails are saved as drafts, posts wait for approval, and no candidate is rejected without someone seeing it.</p></div>
-              <div className="reveal rule"><p className="didone num">III</p><h3 className="didone">Every claim is tested.</h3><p>Backtests against past hires, labelled call sets, cost per call, and 276 automated tests.</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section id="on-request" className="wrap section" style={{ scrollMarginTop: 90 }}>
-          <div className="split">
-            <div className="reveal">
-              <p className="caps eyebrow">On request</p>
-              <h2 className="didone h2" style={{ fontSize: "clamp(44px, 5.4vw, 84px)" }}>Resting <em>pieces.</em></h2>
-              <p className="muted" style={{ margin: "28px 0 0", fontSize: 18, lineHeight: 1.75, maxWidth: 520 }}>
-                Some products are offline because a free database is paused or a hosting limit was reached. Request one and it moves up the list. The most requested come back first.
-              </p>
-            </div>
-            <div className="reveal">
-              {resting.length === 0 ? (
-                <p className="muted">Every piece is live right now.</p>
-              ) : (
-                resting.map((r) => (
-                  <div key={r.slug} className="request-card">
-                    <div>
-                      <p className="mono gold" style={{ margin: 0, fontSize: 11 }}>N° {pieceNo(r.slug)} · RESTING</p>
-                      <p className="didone" style={{ margin: "10px 0 0", fontSize: 36, lineHeight: 1.1 }}>{r.name}</p>
-                      <p className="muted" style={{ margin: "8px 0 0", fontSize: 15 }}>{r.note}</p>
-                    </div>
-                    <RequestButton slug={r.slug} />
-                  </div>
-                ))
-              )}
-              {resting.length > 0 && <NotifyForm slugs={restingSlugs} />}
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

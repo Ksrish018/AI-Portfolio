@@ -295,7 +295,7 @@ export const projects: Project[] = [
     motif: "globe",
     turns: false,
     live: false,
-    note: "Offline while its free database is paused. Request it and it returns sooner.",
+    note: "Temporarily offline while its database is paused. Request access to help bring it back sooner.",
     brief: "Group trips stall in the group chat. Polls change overnight and nobody wants to be the one who overrules a friend.",
     briefMore: "The aim: collect everyone's limits once, rule out what is impossible, and rank the rest fairly, so the decision is easy to accept.",
     steps: [
