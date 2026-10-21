@@ -51,7 +51,12 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
           )}
           <Link className="btn btn-outline" href={`/work/${p.slug}`}>Read the case study</Link>
         </div>
-        {p.note && <p className="note">{p.note}</p>}
+        {p.note && (
+          <p className="note">
+            {p.note}
+            {p.access && <> <Link href={`/access?app=${p.slug}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>Request full access</Link></>}
+          </p>
+        )}
       </div>
       <div className="card-side">
         <Engraving motif={p.motif} />

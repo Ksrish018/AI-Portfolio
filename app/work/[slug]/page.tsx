@@ -63,7 +63,12 @@ export default async function PiecePage({ params }: Params) {
                 <RequestButton slug={p.slug} />
               )}
             </div>
-            {p.note && <p className="reveal" style={{ margin: "16px 0 0", fontSize: 16, color: "var(--muted)" }}>{p.note}</p>}
+            {p.note && (
+              <p className="reveal" style={{ margin: "16px 0 0", fontSize: 16, color: "var(--muted)" }}>
+                {p.note}
+                {p.access && <> <Link href={`/access?app=${p.slug}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>Request full access</Link></>}
+              </p>
+            )}
           </div>
           <div className="art reveal">
             <Engraving motif={p.motif} draw={false} />

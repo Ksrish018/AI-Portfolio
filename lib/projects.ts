@@ -21,6 +21,8 @@ export type Project = {
   host?: string;
   cta?: string;
   note?: string;
+  /** Read-only demo with a "Request full access" link to /access?app=slug. */
+  access?: boolean;
   brief: string;
   briefMore: string;
   steps: Step[];
@@ -45,7 +47,7 @@ export const projects: Project[] = [
     url: "https://sutranet.vercel.app",
     host: "sutranet.vercel.app",
     cta: "Visit",
-    note: "The first visit after a quiet spell can take a minute while the server wakes.",
+    note: "Try the demo account, no sign-up needed. The first visit after a quiet spell can take a minute while the server wakes.",
     brief: "Founders make strategic calls alone, without a consultant on hand or the time to work through the standard frameworks.",
     briefMore: "The aim: a structured second opinion that asks the right questions first, reasons with established frameworks, and checks itself against what the market is doing now.",
     steps: [
@@ -78,8 +80,9 @@ export const projects: Project[] = [
     live: true,
     url: "https://funding-radar-sand.vercel.app",
     host: "funding-radar-sand.vercel.app",
-    cta: "Visit · by invitation",
-    note: "The dashboard is private. A walkthrough is available on request.",
+    cta: "Explore the demo",
+    note: "Open to everyone as a read-only demo. Approve, draft and run need a personal access link.",
+    access: true,
     brief: "An accelerator partner reads startup news by hand and still misses funded companies that fit the fund. Each one missed is a founder who never hears from him.",
     briefMore: "The requirement: each morning, a list of newly funded startups that match the fund's criteria, a personal email ready for each, and no poor fits in the view.",
     steps: [
@@ -255,7 +258,7 @@ export const projects: Project[] = [
     kicker: "Turns a founder's Telegram notes into LinkedIn drafts written in her voice.",
     what: "Three mornings a week it ranks her saved notes. She picks one, and a draft arrives with a recent news angle, checked against her style rules and her list of verified facts. She approves it before anything is posted.",
     outcome: "Three posts a week, about fifteen minutes each, all approved by her.",
-    proof: ["113 automated tests", "Style rules checked by code", "Facts from her own list"],
+    proof: ["115 automated tests", "Style rules checked by code", "Facts from her own list"],
     context: "A skincare-brand founder",
     stack: "Python, Telegram, Supabase, Gemini",
     motto: "Her voice, on schedule.",
@@ -264,7 +267,9 @@ export const projects: Project[] = [
     live: true,
     url: "https://founderbot-one.vercel.app",
     host: "founderbot-one.vercel.app",
-    cta: "Visit",
+    cta: "Explore the demo",
+    note: "Open to everyone as a read-only demo. Capturing notes and approving drafts need a personal access link.",
+    access: true,
     brief: "A founder saved sixty ideas in Telegram over eight months and turned none of them into posts. Each post she did write took hours.",
     briefMore: "The aim: keep her habit exactly as it is, and turn her own notes into drafts that sound like her, which she approves in minutes.",
     steps: [
@@ -277,7 +282,7 @@ export const projects: Project[] = [
     facts: [
       { value: "3", label: "Shortlists a week" },
       { value: "15", label: "Target minutes per post" },
-      { value: "113", label: "Automated tests" },
+      { value: "115", label: "Automated tests" },
       { value: "0", label: "Posts published without her" },
     ],
   },
