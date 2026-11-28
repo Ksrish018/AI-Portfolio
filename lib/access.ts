@@ -6,6 +6,9 @@ import { db } from "./db";
 export const ACCESS_APPS = {
   "funding-radar": { name: "Funding Radar", base: "https://funding-radar-sand.vercel.app", path: "/access" },
   founderbot: { name: "Founderbot", base: "https://founderbot-one.vercel.app", path: "/api/web/access" },
+  "freshroots-demand-planner": { name: "Freshroots Demand Planner", base: "https://freshroots-demand-planner-gold.vercel.app", path: "/access" },
+  "sprinto-outreach": { name: "Sprinto Outreach", base: "https://sprinto-outreach.vercel.app", path: "/access" },
+  "all-in-capital-triage": { name: "All In Capital Triage", base: "https://all-in-capital-three.vercel.app", path: "/access" },
 } as const;
 export type AccessApp = keyof typeof ACCESS_APPS;
 export const isAccessApp = (s: unknown): s is AccessApp => typeof s === "string" && s in ACCESS_APPS;
