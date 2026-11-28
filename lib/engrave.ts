@@ -1,7 +1,7 @@
 // Engraving generators. Each project has its own motif, drawn as fine line-work in a 200×200 box.
 // Paths are computed at build time on the server, so visitors download plain SVG.
 
-export type Motif = "threads" | "radar" | "voice" | "reels" | "print" | "waves" | "cross" | "nib" | "globe";
+export type Motif = "threads" | "radar" | "voice" | "reels" | "print" | "waves" | "cross" | "nib" | "globe" | "leaf" | "envelope" | "funnel";
 
 type Pt = [number, number];
 
@@ -192,7 +192,53 @@ function globe(): string {
   return d + circle(52, 84, 3.4, 24) + circle(150, 116, 3.4, 24) + circle(100, 100, 94, 240, 1, 32);
 }
 
-const builders: Record<Motif, () => string> = { threads, radar, voice, reels, print, waves, cross, nib, globe };
+function leaf(): string {
+  // Nested leaf outlines with a midrib and paired veins: fresh stock.
+  const edge = (t: number, sc: number): Pt => {
+    const y = 34 + 132 * t;
+    const w = 52 * Math.sin(Math.PI * t) * (1 - 0.25 * t);
+    return [100 + w * sc, 100 + (y - 100) * sc];
+  };
+  let d = "";
+  [1, 0.86, 0.72, 0.58].forEach((sc) => {
+    const right: Pt[] = [];
+    for (let i = 0; i <= 60; i++) right.push(edge(i / 60, sc));
+    const left = right.map((q): Pt => [200 - q[0], q[1]]).reverse();
+    d += poly(right.concat(left), true);
+  });
+  d += "M100 34V178";
+  for (let i = 1; i < 8; i++) {
+    const t = i / 8, [x, y] = edge(t, 0.94);
+    d += poly([[100, y + 14], [x, y]], false) + poly([[100, y + 14], [200 - x, y]], false);
+  }
+  return d + circle(100, 100, 94, 200) + circle(100, 100, 90, 260, 1, 28);
+}
+
+function envelope(): string {
+  // Concentric envelopes, flaps open: a first email to the right person.
+  let d = "";
+  for (let i = 0; i < 6; i++) {
+    const w = 70 - i * 9, h = 46 - i * 6, c = 104;
+    d += poly([[100 - w, c - h], [100 + w, c - h], [100 + w, c + h], [100 - w, c + h]], true);
+    d += poly([[100 - w, c - h], [100, c + h * 0.15], [100 + w, c - h]], false);
+  }
+  d += poly([[30, 58], [100, 22], [170, 58]], false);
+  return d + circle(100, 22, 3, 24) + circle(100, 100, 94, 220, 1.1, 30) + circle(100, 100, 88, 200);
+}
+
+function funnel(): string {
+  // A triage funnel: wide intake, stage rings, a single decision point.
+  let d = "";
+  for (let i = 0; i < 7; i++) {
+    const s = 1 - i * 0.11;
+    d += poly([[100 - 64 * s, 44], [100 + 64 * s, 44], [100 + 12 * s, 128], [100 + 12 * s, 160], [100 - 12 * s, 160], [100 - 12 * s, 128]], true);
+  }
+  [44, 72, 100, 128].forEach((y, j) => { d += ellipse(100, y, 64 - j * 17.3, 6 - j, 0, 90); });
+  ([[78, 30, 3], [100, 24, 3.4], [124, 32, 2.6], [90, 36, 2], [112, 38, 2.2]] as const).forEach((b) => { d += circle(b[0], b[1], b[2], 20); });
+  return d + circle(100, 172, 4, 24) + circle(100, 100, 94, 240, 1, 34);
+}
+
+const builders: Record<Motif, () => string> = { threads, radar, voice, reels, print, waves, cross, nib, globe, leaf, envelope, funnel };
 const cache = new Map<Motif, string>();
 
 export function engraving(m: Motif): string {

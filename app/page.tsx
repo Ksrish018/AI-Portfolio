@@ -23,7 +23,7 @@ export default function Home() {
             <p className="label accent reveal">Portfolio · {projects.length} products · {liveCount} live</p>
             <h1 className="serif reveal" style={{ marginTop: 18 }}>Software built around real problems</h1>
             <p className="lede reveal">
-              Nine AI-powered products built for fund partners, design studios, founders, and hiring managers. Each combines code-driven evaluation, AI-generated content, and human approval to ensure reliable, high-quality outputs.
+              Twelve AI-powered products built for fund partners, design studios, founders, hiring managers, demand planners and growth teams. Each combines code-driven evaluation, AI-generated content, and human approval to ensure reliable, high-quality outputs.
             </p>
             <div className="actions reveal">
               <a className="btn btn-navy" href="#work">See the work</a>
@@ -73,7 +73,7 @@ export default function Home() {
               <div className="section-head reveal">
                 <div>
                   <p className="label accent">The collection</p>
-                  <h2 className="serif h2">Nine Pieces, One Principle: Humans Make the Final Call.</h2>
+                  <h2 className="serif h2">Twelve Pieces, One Principle: Humans Make the Final Call.</h2>
                 </div>
               </div>
               <div className="stack">
