@@ -1,3 +1,4 @@
+import { highlights } from "@/lib/highlights";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { pieceNo } from "@/lib/projects";
@@ -37,6 +38,14 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
         <h3 className="serif">{p.name}</h3>
         <p className="serif kicker">{p.kicker}</p>
         <p className="what">{p.what}</p>
+        {highlights[p.slug] && (
+          <ul className="hl hl-card">
+            {highlights[p.slug].map((h) => {
+              const [tag, text] = h.split("|");
+              return <li key={h}><span className="label">{tag}</span><span>{text}</span></li>;
+            })}
+          </ul>
+        )}
         <div className="outcome">
           <p className="label accent">Built to achieve</p>
           <p>{p.outcome}</p>

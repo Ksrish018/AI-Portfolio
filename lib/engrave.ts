@@ -1,7 +1,7 @@
 // Engraving generators. Each project has its own motif, drawn as fine line-work in a 200×200 box.
 // Paths are computed at build time on the server, so visitors download plain SVG.
 
-export type Motif = "threads" | "radar" | "voice" | "reels" | "print" | "waves" | "cross" | "nib" | "globe" | "leaf" | "envelope" | "funnel";
+export type Motif = "threads" | "radar" | "voice" | "reels" | "print" | "waves" | "cross" | "nib" | "globe" | "leaf" | "envelope" | "funnel" | "plate";
 
 type Pt = [number, number];
 
@@ -238,7 +238,19 @@ function funnel(): string {
   return d + circle(100, 172, 4, 24) + circle(100, 100, 94, 240, 1, 34);
 }
 
-const builders: Record<Motif, () => string> = { threads, radar, voice, reels, print, waves, cross, nib, globe, leaf, envelope, funnel };
+function plate(): string {
+  // A place setting from above: rimmed plate, fork and knife, and a ring of seats.
+  let d = "";
+  [44, 38, 30, 22].forEach((r, j) => { d += circle(100, 100, r, 200, j === 0 ? 0.8 : 0, 24); });
+  for (let i = 0; i < 12; i++) {
+    const t = (i / 12) * TAU;
+    d += circle(100 + 74 * Math.cos(t), 100 + 74 * Math.sin(t), 4.2, 24);
+  }
+  d += "M46 62Q52 108 58 62M52 108V150" + "M146 62Q160 78 150 112L146 150M146 62V150";
+  return d + circle(100, 100, 94, 240, 1, 34);
+}
+
+const builders: Record<Motif, () => string> = { threads, radar, voice, reels, print, waves, cross, nib, globe, leaf, envelope, funnel, plate };
 const cache = new Map<Motif, string>();
 
 export function engraving(m: Motif): string {

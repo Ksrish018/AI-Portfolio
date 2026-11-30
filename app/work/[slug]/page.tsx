@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Engraving } from "@/components/Engraving";
 import { CountUp, StatusPill } from "@/components/Plate";
 import { RequestButton } from "@/components/RequestButton";
+import { highlights } from "@/lib/highlights";
 import { pieceNo, projects } from "@/lib/projects";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -88,6 +89,18 @@ export default async function PiecePage({ params }: Params) {
             </div>
           </div>
         </section>
+
+        {highlights[p.slug] && (
+          <section className="wrap section rule-top" style={{ borderTopWidth: 1, borderColor: "var(--line)" }} aria-label="Highlights">
+            <p className="label accent reveal">Highlights</p>
+            <ul className="hl reveal">
+              {highlights[p.slug].map((h) => {
+                const [tag, text] = h.split("|");
+                return <li key={h}><span className="label">{tag}</span><span>{text}</span></li>;
+              })}
+            </ul>
+          </section>
+        )}
 
         <section className="pin" aria-label="How it works" style={{ ["--pin-h" as string]: `${1100 + panels * 260}px` }}>
           <div className="pin-sticky">

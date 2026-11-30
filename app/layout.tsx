@@ -8,10 +8,10 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 
 export const metadata: Metadata = {
   title: { default: "Srish Kulkarni — Portfolio", template: "%s · Srish Kulkarni" },
-  description: "Twelve software products, each built around one person's real problem. Eleven are live.",
+  description: "Thirteen software products, each built around one person's real problem. All are live.",
   openGraph: {
     title: "Srish Kulkarni — Software built around one person's real problem",
-    description: "Twelve software products for fund partners, a design studio, founders, a hiring manager, a demand planner and a growth lead. Eleven are live.",
+    description: "Thirteen software products for fund partners, a design studio, founders, a hiring manager, a demand planner, a growth lead and an events agency. All are live.",
     type: "website",
   },
 };
