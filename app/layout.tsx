@@ -7,16 +7,16 @@ const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Srish Kulkarni — Portfolio", template: "%s · Srish Kulkarni" },
-  description: "Thirteen software products, each built around one person's real problem. All are live.",
+  title: { default: "Srish Kulkarni · AI Products Portfolio", template: "%s · Srish Kulkarni" },
+  description: "Thirteen live AI products with measured outcomes: venture, sales, supply, events and content.",
   openGraph: {
-    title: "Srish Kulkarni — Software built around one person's real problem",
-    description: "Thirteen software products for fund partners, a design studio, founders, a hiring manager, a demand planner, a growth lead and an events agency. All are live.",
+    title: "Srish Kulkarni · I turn messy operations into AI products people can trust",
+    description: "Thirteen live products, each with the problem, the logic, the decisions and the measured results.",
     type: "website",
   },
 };
 
-export const viewport: Viewport = { themeColor: "#faf8f3" };
+export const viewport: Viewport = { themeColor: "#0c1b33" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

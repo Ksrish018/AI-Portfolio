@@ -15,7 +15,7 @@ export function Footer() {
         {contact.email && <p className="mono" style={{ margin: "22px 0 0", fontSize: 15, color: "#d6d2c9" }}>{contact.email}</p>}
         <div className="footer-base">
           <span>© 2026 Srish Kulkarni</span>
-          <span>9 products · 8 live</span>
+          <span>13 products, all live</span>
         </div>
       </div>
     </footer>
