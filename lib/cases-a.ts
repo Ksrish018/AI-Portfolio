@@ -174,7 +174,7 @@ export const freshroots: Case = {
   note: "Open as a read-only demo. Running the rules and approving orders need a personal access link.",
   client: "A regional FMCG company's demand planner", role: "Initiative choice, rules, build", status: "Live, read-only demo",
   lead: { value: "2 days", unit: "a month, before", text: "", tag: "baseline" },
-  cardLine: "Five written rules and 62 edge cases run twice a week. Orders stay drafts until a person approves.",
+  cardLine: "Five written rules, 62 documented edge cases, 23 automated checks. Runs twice a week. Orders stay drafts until a person approves.",
   sample: {
     title: "Run #16 · weeks of stock", right: "live data", caption: "Flags from the latest live run.",
     rows: [
@@ -190,7 +190,7 @@ export const freshroots: Case = {
   metrics: [
     { value: "2 days", unit: "a month", text: "of data pulling and Excel work for one senior planner, run once a month.", tag: "baseline" },
     { value: "2 runs", unit: "a week", text: "Monday and Thursday at 7 a.m., on demand as well, across 15 products.", tag: "verified", hl: true },
-    { value: "62", unit: "edge cases", text: "documented and tested against five written planning rules, including festival uplift.", tag: "verified" },
+    { value: "23", unit: "engine checks pass", text: "automated against five written planning rules, covering 62 documented edge cases in the spec, including festival uplift.", tag: "verified" },
   ],
   problem: [
     "A 200-person snacks and staples company planned demand monthly. The planner spent two working days a cycle in Excel, and fast sellers still ran out while slow ones expired.",
@@ -204,7 +204,7 @@ export const freshroots: Case = {
   flow: [
     { t: "Read", d: "Sales, stock, festival calendar and open purchase orders in Zoho." },
     { t: "Check", d: "If the data looks wrong, the run stops and the planner plans by hand." },
-    { t: "Apply", d: "Five rules and 62 edge cases give each product one outcome." },
+    { t: "Apply", d: "Five rules, with 62 edge cases specified, give each product one outcome." },
     { t: "Explain", d: "Gemini writes one line per flag. Every figure is checked against the calculation." },
     { t: "Approve", d: "An approved order becomes a draft purchase order only." },
   ],
@@ -215,7 +215,7 @@ export const freshroots: Case = {
     { d: "A kill switch tied to real losses", why: "Losses caused by wrong suggestions are tracked, and enough of them stop the system.", trade: "Requires someone to log losses." },
   ],
   proof: [
-    { t: "Rules engine tests", d: "Edge cases run with npm run test:engine, in code, without live services." },
+    { t: "Rules engine tests", d: "23 edge-case checks run with npm run test:engine, in code, without live services." },
     { t: "Three feedback loops", d: "Orders count as stock on the way, change reasons feed a monthly rule review, losses feed the kill switch." },
     { t: "Scheduled and on demand", d: "Vercel Cron twice a week plus a Run now button, both through the same pipeline." },
     { t: "Read-only demo", d: "Visitors see every screen. Actions show a clear request-access message." },

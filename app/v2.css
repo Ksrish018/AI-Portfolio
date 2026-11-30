@@ -130,3 +130,9 @@ body:has(.v2) .progress { display: none; }
 .v2 .foot h2 { font-size: clamp(28px, 4vw, 40px); margin: 10px 0 12px; }
 .v2 .foot p.l { color: #c9d4e6; max-width: 46ch; margin-bottom: 22px; }
 .v2 .foot .base { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--band-line); font-size: 14px; color: var(--band-muted); }
+
+/* evidence page */
+.v2 figure.map { margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.v2 figure.map img { width: 100%; height: auto; max-height: 560px; object-fit: contain; border-radius: 6px; background: #fff; }
+.v2 figure.map figcaption { margin-top: 10px; }
+.v2 figure.pipe { padding: 22px; }
