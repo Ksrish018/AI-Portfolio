@@ -1,6 +1,8 @@
-import Link from "next/link";
-import { Bar, Big, Foot, Legend, Tag } from "@/components/v2/Bits";
+import { Bar, Foot } from "@/components/v2/Bits";
+import { FlipCard } from "@/components/v2/FlipCard";
+import { bullets } from "@/lib/bullets";
 import { caseNo, cases } from "@/lib/cases";
+import { maps } from "@/lib/maps";
 import { v2fonts } from "@/lib/v2fonts";
 import "./v2.css";
 
@@ -26,21 +28,22 @@ export default function Home() {
       <div className="w">
         <section id="work" className="first">
           <span className="mono label">Selected work</span>
-          <h2 className="t">Outcomes first. Every number says where it came from.</h2>
-          <Legend />
+          <h2 className="t">What each build changed, in a few lines.</h2>
+          <p className="lede">Hover over a card, or tap its components map button, to turn it over and see how the build is put together.</p>
           <div className="grid">
             {cases.map((c) => (
-              <article className="card" key={c.slug}>
-                <span className="mono">{caseNo(c.slug)} · {c.sector}</span>
-                <h3><Link href={`/work/${c.slug}`}>{c.name}</Link></h3>
-                <Big m={c.lead} />
-                <Tag kind={c.lead.tag} />
-                <p>{c.cardLine}</p>
-                <div className="links">
-                  <Link href={`/work/${c.slug}`}>Read the case →</Link>
-                  <a href={c.url} target="_blank" rel="noopener noreferrer">{c.cta} ↗<span className="sr-only"> (opens in a new tab)</span></a>
-                </div>
-              </article>
+              <FlipCard
+                key={c.slug}
+                slug={c.slug}
+                no={caseNo(c.slug)}
+                name={c.name}
+                sector={c.sector}
+                line={c.line}
+                bullets={bullets[c.slug] ?? []}
+                url={c.url}
+                cta={c.cta}
+                map={maps[c.slug]}
+              />
             ))}
           </div>
         </section>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bar, Foot, Legend, Sheet, Tag } from "@/components/v2/Bits";
 import { caseNo, cases, getCase } from "@/lib/cases";
+import { maps } from "@/lib/maps";
 import { v2fonts } from "@/lib/v2fonts";
 import "../../v2.css";
 
@@ -64,11 +65,11 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <section className="two">
           <div>
             <span className="mono label">Problem</span>
-            {c.problem.map((p) => <p key={p}>{p}</p>)}
+            <ul className="bl">{c.problem.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
           <div>
             <span className="mono label">Who it serves</span>
-            {c.serves.map((p) => <p key={p}>{p}</p>)}
+            <ul className="bl">{c.serves.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
         </section>
 
@@ -80,23 +81,38 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </ol>
         </section>
 
+        {maps[c.slug] && (
+          <section>
+            <span className="mono label">Components map</span>
+            <h2 className="t">How the pieces fit together.</h2>
+            <figure className="map">
+              <a href={maps[c.slug].src} target="_blank" rel="noopener noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={maps[c.slug].src} alt={`Components map of ${c.name}`} />
+              </a>
+              <figcaption className="mono">{maps[c.slug].drawn ? "Drawn from how the build works" : "Original course diagram"} · select to open full size</figcaption>
+            </figure>
+          </section>
+        )}
+
         <section>
           <span className="mono label">Key decisions</span>
           <h2 className="t">What I chose, and what I left out</h2>
-          <div className="table">
-            <table>
-              <thead><tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr></thead>
-              <tbody>
-                {c.decisions.map((d) => <tr key={d.d}><td>{d.d}</td><td>{d.why}</td><td>{d.trade}</td></tr>)}
-              </tbody>
-            </table>
+          <div className="decs">
+            {c.decisions.map((d) => (
+              <div className="dec" key={d.d}>
+                <h3>{d.d}</h3>
+                <p>{d.why}</p>
+                <p className="tr"><b>Trade-off</b>{d.trade}</p>
+              </div>
+            ))}
           </div>
         </section>
 
         <section>
           <span className="mono label">Proof it holds up</span>
           <ul className="proof">
-            {c.proof.map((p) => <li key={p.t}><b>{p.t}</b>{p.d}</li>)}
+            {c.proof.map((p) => <li key={p.t}><b>{p.t}.</b> {p.d}</li>)}
           </ul>
           <div className="stack">{c.stack.map((s) => <span key={s}>{s}</span>)}</div>
         </section>

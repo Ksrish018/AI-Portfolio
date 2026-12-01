@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 666" width="720" height="666" font-family="Helvetica, Arial, sans-serif">
+<rect width="720" height="666" fill="#fbfaf7"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa1ac"/></marker></defs>
+<text x="24" y="48" font-size="29" font-weight="700" fill="#23272e">Sutranet</text>
+<text x="24" y="80" font-size="17" fill="#6b717b">Components map · Strategy advisor for founders</text>
+<rect x="24" y="112" width="316" height="128" rx="14" fill="#e9f2ea" stroke="#78a787" stroke-width="2"/>
+<circle cx="50" cy="142" r="13" fill="#78a787"/>
+<text x="50" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="76" y="148" font-size="21" font-weight="700" fill="#23272e">Founder</text>
+<text x="44" y="178" font-size="16.5" fill="#434852">Describes the problem</text>
+<text x="44" y="201" font-size="16.5" fill="#434852">in plain words</text>
+<rect x="368" y="112" width="316" height="128" rx="14" fill="#f8f0db" stroke="#c8a45c" stroke-width="2"/>
+<circle cx="394" cy="142" r="13" fill="#c8a45c"/>
+<text x="394" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="420" y="148" font-size="21" font-weight="700" fill="#23272e">Break down</text>
+<text x="388" y="178" font-size="16.5" fill="#434852">Finds symptoms, causes</text>
+<text x="388" y="201" font-size="16.5" fill="#434852">and the data that would</text>
+<text x="388" y="224" font-size="16.5" fill="#434852">settle the question</text>
+<rect x="24" y="286" width="316" height="128" rx="14" fill="#f8f0db" stroke="#c8a45c" stroke-width="2"/>
+<circle cx="50" cy="316" r="13" fill="#c8a45c"/>
+<text x="50" y="322" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="76" y="322" font-size="21" font-weight="700" fill="#23272e">Clarify</text>
+<text x="44" y="352" font-size="16.5" fill="#434852">A few sharp questions,</text>
+<text x="44" y="375" font-size="16.5" fill="#434852">fewer when the problem</text>
+<text x="44" y="398" font-size="16.5" fill="#434852">is already clear</text>
+<rect x="368" y="286" width="316" height="128" rx="14" fill="#eaeff6" stroke="#8aa0c6" stroke-width="2"/>
+<circle cx="394" cy="316" r="13" fill="#8aa0c6"/>
+<text x="394" y="322" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="420" y="322" font-size="21" font-weight="700" fill="#23272e">Retrieve</text>
+<text x="388" y="352" font-size="16.5" fill="#434852">820 passages, 23 authors</text>
+<text x="388" y="375" font-size="16.5" fill="#434852">plus live signals from</text>
+<text x="388" y="398" font-size="16.5" fill="#434852">Hacker News, Reddit, GDELT</text>
+<rect x="24" y="460" width="316" height="128" rx="14" fill="#f8f0db" stroke="#c8a45c" stroke-width="2"/>
+<circle cx="50" cy="490" r="13" fill="#c8a45c"/>
+<text x="50" y="496" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="76" y="496" font-size="21" font-weight="700" fill="#23272e">Recommend</text>
+<text x="44" y="526" font-size="16.5" fill="#434852">A course of action, with</text>
+<text x="44" y="549" font-size="16.5" fill="#434852">the framework named</text>
+<text x="44" y="572" font-size="16.5" fill="#434852">only at the end</text>
+<rect x="368" y="460" width="316" height="128" rx="14" fill="#e9f2ea" stroke="#78a787" stroke-width="2"/>
+<circle cx="394" cy="490" r="13" fill="#78a787"/>
+<text x="394" y="496" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="420" y="496" font-size="21" font-weight="700" fill="#23272e">Take away</text>
+<text x="388" y="526" font-size="16.5" fill="#434852">PDF, Word or Excel brief,</text>
+<text x="388" y="549" font-size="16.5" fill="#434852">then the founder</text>
+<text x="388" y="572" font-size="16.5" fill="#434852">decides</text>
+<line x1="343" y1="176.0" x2="365" y2="176.0" stroke="#9aa1ac" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M526.0 243 V263.0 H182.0 V282" fill="none" stroke="#9aa1ac" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="343" y1="350.0" x2="365" y2="350.0" stroke="#9aa1ac" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M526.0 417 V437.0 H182.0 V456" fill="none" stroke="#9aa1ac" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="343" y1="524.0" x2="365" y2="524.0" stroke="#9aa1ac" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="24" y="626" width="22" height="22" rx="6" fill="#eaeff6" stroke="#8aa0c6" stroke-width="2"/>
+<text x="56" y="643" font-size="16" fill="#434852">Code decides</text>
+<rect x="214" y="626" width="22" height="22" rx="6" fill="#f8f0db" stroke="#c8a45c" stroke-width="2"/>
+<text x="246" y="643" font-size="16" fill="#434852">AI step</text>
+<rect x="404" y="626" width="22" height="22" rx="6" fill="#e9f2ea" stroke="#78a787" stroke-width="2"/>
+<text x="436" y="643" font-size="16" fill="#434852">A person</text>
+</svg>
